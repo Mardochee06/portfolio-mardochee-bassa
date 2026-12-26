@@ -76,11 +76,10 @@ export function ProjectCard({
                     background: `radial-gradient(ellipse at 82% 18%, ${project.accentColor || "#0B6B58"}, transparent 65%)`,
                   }}
                 />
-                <div className="relative z-10 flex items-center justify-between text-[11px] font-mono tracking-[0.16em] text-[var(--muted)]">
+                <div className="relative z-10 flex items-center text-[11px] font-mono tracking-[0.16em] text-[var(--muted)] pr-28">
                   <span>
-                    {num} / {project.category.toUpperCase()}
+                    {num} / {project.category.toUpperCase()} · {project.year}
                   </span>
-                  <span>{project.year}</span>
                 </div>
 
                 {/* Bespoke architectural typographic cover */}
