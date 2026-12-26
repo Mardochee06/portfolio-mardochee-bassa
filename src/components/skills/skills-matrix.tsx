@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ScrollReveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/primitives";
@@ -25,83 +24,68 @@ export function SkillsMatrix({ skills }: { skills: Skill[] }) {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Architectural Column Headers */}
-      <ScrollReveal className="hidden lg:grid lg:grid-cols-12 gap-6 pb-3 border-b border-[var(--border-strong)] text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--muted)]">
-        <div className="lg:col-span-3">Discipline</div>
-        <div className="lg:col-span-6 text-[var(--accent)]">
-          Maîtrise &amp; pratique régulière
-        </div>
-        <div className="lg:col-span-3">Utilisées / Découvertes</div>
-      </ScrollReveal>
+    <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      {categories.map((category, idx) => {
+        const items = skills.filter((s) => s.category === category);
+        const mastered = items.filter((s) => s.level === "maitrise");
+        const explored = items.filter((s) => s.level === "utilise");
 
-      {/* Architectural Specification Ledger Rows */}
-      <StaggerContainer className="divide-y divide-[var(--border)] border-b border-[var(--border)] lg:border-t-0 border-t">
-        {categories.map((category, idx) => {
-          const items = skills.filter((s) => s.category === category);
-          const mastered = items.filter((s) => s.level === "maitrise");
-          const explored = items.filter((s) => s.level === "utilise");
-
-          return (
-            <StaggerItem
-              key={category}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 py-6 sm:py-7 transition-colors hover:bg-[var(--surface)]/70 lg:px-3 -mx-0 lg:-mx-3"
+        return (
+          <StaggerItem key={category}>
+            <div
+              style={{ boxShadow: "var(--shadow-card)" }}
+              className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[var(--border-strong)] transition-colors"
             >
-              {/* Discipline */}
-              <div className="lg:col-span-3 flex items-baseline gap-3">
-                <span className="font-mono text-xs text-[var(--accent)]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-base font-semibold tracking-tight text-[var(--fg)]">
-                  {category}
-                </h3>
-              </div>
-
-              {/* Mastered */}
-              <div className="lg:col-span-6 space-y-2">
-                <div className="lg:hidden text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--accent)]">
-                  Maîtrise
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+                  <h3 className="text-sm font-semibold tracking-tight text-[var(--fg)]">
+                    {category}
+                  </h3>
+                  <span className="text-xs font-mono text-[var(--accent)]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {mastered.map((skill) => (
-                    <span
-                      key={skill.id}
-                      className="px-3 py-1.5 text-xs sm:text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] transition-colors group-hover:border-[var(--accent)]/50"
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
 
-              {/* Explored */}
-              <div className="lg:col-span-3 space-y-2">
-                {explored.length > 0 ? (
-                  <>
-                    <div className="lg:hidden text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Utilisées / Découvertes
+                {mastered.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--accent)]">
+                      Maîtrisées
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {explored.map((skill) => (
+                    <div className="flex flex-wrap gap-1.5">
+                      {mastered.map((skill) => (
                         <span
                           key={skill.id}
-                          className="px-2.5 py-1.5 text-xs font-mono border border-dashed border-[var(--border-strong)] text-[var(--muted)]"
+                          className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--surface-muted)] text-[var(--fg)]"
                         >
                           {skill.name}
                         </span>
                       ))}
                     </div>
-                  </>
-                ) : (
-                  <span className="hidden lg:inline-block text-xs font-mono text-[var(--muted-soft)]">
-                    —
-                  </span>
+                  </div>
+                )}
+
+                {explored.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--muted)]">
+                      Utilisées / Explorées
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {explored.map((skill) => (
+                        <span
+                          key={skill.id}
+                          className="px-2.5 py-1 rounded-lg text-xs border border-dashed border-[var(--border-strong)] text-[var(--muted)]"
+                        >
+                          {skill.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
-            </StaggerItem>
-          );
-        })}
-      </StaggerContainer>
-    </div>
+            </div>
+          </StaggerItem>
+        );
+      })}
+    </StaggerContainer>
   );
 }

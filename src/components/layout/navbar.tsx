@@ -9,11 +9,11 @@ import { Sun, Moon, Menu, X, Download, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/", label: "Accueil", idx: "01" },
-  { href: "/projets", label: "Projets", idx: "02" },
-  { href: "/a-propos", label: "À propos", idx: "03" },
-  { href: "/parcours", label: "Parcours", idx: "04" },
-  { href: "/contact", label: "Contact", idx: "05" },
+  { href: "/", label: "Accueil" },
+  { href: "/projets", label: "Projets" },
+  { href: "/a-propos", label: "À propos" },
+  { href: "/parcours", label: "Parcours" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Navbar({
@@ -37,7 +37,7 @@ export function Navbar({
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 16);
-      if (y > 260 && y > lastY + 8) {
+      if (y > 280 && y > lastY + 10) {
         setHidden(true);
       } else if (y < lastY - 6 || y < 120) {
         setHidden(false);
@@ -69,17 +69,17 @@ export function Navbar({
       className={cn(
         "sticky top-0 z-50 w-full transition-colors duration-300 border-b",
         scrolled
-          ? "bg-[var(--bg)]/92 backdrop-blur-md border-[var(--border)]"
-          : "bg-[var(--bg)]/80 backdrop-blur-sm border-[var(--border)]/60"
+          ? "bg-[var(--bg)]/88 backdrop-blur-lg border-[var(--border)]"
+          : "bg-[var(--bg)]/75 backdrop-blur-md border-transparent"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Clean Architectural Wordmark — zero pulsing dot */}
+        {/* Clean Modern Wordmark */}
         <Link
           href="/"
-          className="group inline-flex items-baseline gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm"
+          className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
         >
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] px-1.5 py-0.5 border border-[var(--border-strong)] text-[var(--fg)] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+          <span className="h-8 w-8 rounded-lg bg-[var(--fg)] text-[var(--bg)] font-mono text-xs font-semibold flex items-center justify-center tracking-tight transition-transform duration-300 group-hover:scale-105">
             MB
           </span>
           <span className="text-sm font-semibold tracking-[-0.02em] text-[var(--fg)]">
@@ -90,7 +90,7 @@ export function Navbar({
         {/* Desktop Nav */}
         <nav
           aria-label="Navigation principale"
-          className="hidden md:flex items-center gap-1"
+          className="hidden md:flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-1.5 py-1"
         >
           {NAV_LINKS.map((item) => {
             const active =
@@ -102,20 +102,20 @@ export function Navbar({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative px-3.5 py-2 text-xs font-medium tracking-wide transition-colors",
+                  "relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
                   active
                     ? "text-[var(--fg)]"
                     : "text-[var(--muted)] hover:text-[var(--fg)]"
                 )}
               >
-                <span>{item.label}</span>
                 {active && (
                   <motion.span
-                    layoutId="nav-active-underline"
+                    layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute left-3.5 right-3.5 -bottom-[1px] h-[1.5px] bg-[var(--accent)]"
+                    className="absolute inset-0 rounded-full bg-[var(--surface-muted)]"
                   />
                 )}
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}
@@ -129,10 +129,10 @@ export function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               download
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>CV · PDF</span>
+              <span>CV</span>
             </a>
           )}
 
@@ -140,7 +140,7 @@ export function Navbar({
             type="button"
             onClick={toggleTheme}
             aria-label="Basculer entre le mode clair et le mode sombre"
-            className="h-9 w-9 border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--fg)] hover:border-[var(--border-strong)] transition-all cursor-pointer"
+            className="h-9 w-9 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             {mounted ? (
               <motion.span
@@ -162,7 +162,7 @@ export function Navbar({
 
           <Link
             href="/contact"
-            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[var(--fg)] text-[var(--bg)] hover:opacity-90 transition-opacity"
+            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[var(--fg)] text-[var(--bg)] hover:opacity-90 transition-opacity"
           >
             <span>Démarrer un projet</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export function Navbar({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
-            className="md:hidden h-9 w-9 border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--fg)] cursor-pointer"
+            className="md:hidden h-9 w-9 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--fg)] cursor-pointer"
           >
             {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -188,9 +188,9 @@ export function Navbar({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--bg)]"
+            className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--surface)]"
           >
-            <div className="px-4 py-4 space-y-1">
+            <div className="px-4 py-4 space-y-1.5">
               {NAV_LINKS.map((item) => {
                 const active =
                   item.href === "/"
@@ -202,18 +202,13 @@ export function Navbar({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center justify-between px-3 py-3 text-sm font-medium border-b border-[var(--border)]/60 transition-colors",
+                      "flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors",
                       active
-                        ? "text-[var(--fg)]"
+                        ? "bg-[var(--surface-muted)] text-[var(--fg)]"
                         : "text-[var(--muted)] hover:text-[var(--fg)]"
                     )}
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] text-[var(--accent)]">
-                        {item.idx}
-                      </span>
-                      <span>{item.label}</span>
-                    </span>
+                    <span>{item.label}</span>
                     {active && (
                       <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent)]">
                         Actif
@@ -223,14 +218,14 @@ export function Navbar({
                 );
               })}
 
-              <div className="pt-4 flex flex-col gap-2">
+              <div className="pt-3 flex flex-col gap-2">
                 {cvUrl && (
                   <a
                     href={cvUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-mono border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)]"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]"
                   >
                     <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
                     <span>Télécharger mon CV (PDF)</span>
@@ -238,7 +233,7 @@ export function Navbar({
                 )}
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium bg-[var(--fg)] text-[var(--bg)]"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs font-medium bg-[var(--fg)] text-[var(--bg)]"
                 >
                   <span>Démarrer un projet</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

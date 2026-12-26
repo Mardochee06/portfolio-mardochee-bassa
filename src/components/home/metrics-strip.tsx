@@ -63,49 +63,48 @@ export function MetricsStrip({
       value: projectCount,
       suffix: "",
       label: "Projets présentés",
-      sub: "Applications Web & Mobile",
+      sub: "Web & Mobile",
     },
     {
       value: prodCount,
       suffix: "",
       label: "En production",
-      sub: "Plateformes actives en ligne",
+      sub: "Plateformes actives",
     },
     {
       value: skillCount,
       suffix: "+",
-      label: "Technologies & outils",
+      label: "Technologies",
       sub: "Stack Full Stack & Cloud",
     },
     {
       value: certCount,
       suffix: "",
       label: "Certifications",
-      sub: "Cisco & Agile / Scrum",
+      sub: "Cisco & Agile/Scrum",
     },
   ];
 
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
-          {items.map((item) => (
-            <div
-              key={item.label}
-              className="py-10 sm:py-12 px-2 sm:px-6 first:pl-0 last:pr-0 space-y-1.5"
-            >
-              <div className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] text-[var(--fg)]">
-                <AnimatedNumber target={item.value} suffix={item.suffix} />
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-[var(--fg)]">
-                {item.label}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--muted)]">
-                {item.sub}
-              </div>
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {items.map((item) => (
+          <div
+            key={item.label}
+            style={{ boxShadow: "var(--shadow-card)" }}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-1"
+          >
+            <div className="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] text-[var(--fg)]">
+              <AnimatedNumber target={item.value} suffix={item.suffix} />
             </div>
-          ))}
-        </div>
+            <div className="text-xs sm:text-sm font-medium text-[var(--fg)]">
+              {item.label}
+            </div>
+            <div className="text-[11px] font-mono text-[var(--muted)]">
+              {item.sub}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

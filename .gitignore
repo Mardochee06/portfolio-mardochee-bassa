@@ -36,6 +36,7 @@ next-env.d.ts
 !/public/uploads/.gitkeep
 /data/
 
-# source brief & duplicate root image
+# source brief, raw captures & duplicate root image
 /prompt-portfolio-mardochee.md
 /mardochee-detoure.png
+/captures*

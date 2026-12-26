@@ -13,6 +13,7 @@ import {
 import { getProjectBySlug, getProjects } from "@/lib/data";
 import { cn, getProjectStatusMeta } from "@/lib/utils";
 import { ScrollReveal } from "@/components/motion/primitives";
+import { ProjectGallery } from "@/components/projects/project-gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -130,16 +131,19 @@ export default async function ProjectDetailPage({
 
       {/* Cover Visual */}
       <ScrollReveal>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+        <div
+          style={{ boxShadow: "var(--shadow-card)" }}
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+        >
           {project.coverImageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={project.coverImageUrl}
               alt={`Capture principale de ${project.title}`}
-              className="w-full max-h-[520px] object-cover"
+              className="w-full max-h-[540px] object-cover object-top"
             />
           ) : (
-            <div className="relative h-64 sm:h-80 p-8 sm:p-12 flex flex-col justify-between arch-grid-subtle">
+            <div className="relative h-64 sm:h-80 p-8 sm:p-12 flex flex-col justify-between">
               <div
                 className="absolute inset-0 opacity-25 pointer-events-none"
                 style={{
@@ -232,33 +236,21 @@ export default async function ProjectDetailPage({
         </ScrollReveal>
       </div>
 
-      {/* Screenshots Gallery (if any) */}
+      {/* Interactive Screenshots Lightbox Gallery */}
       {project.screenshots && project.screenshots.length > 0 && (
-        <ScrollReveal className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-[var(--fg)]">
-            Captures d&apos;écran
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {project.screenshots.map((shot, idx) => (
-              <figure
-                key={idx}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={shot.url}
-                  alt={shot.caption || `${project.title} — capture ${idx + 1}`}
-                  className="w-full aspect-[16/10] object-cover"
-                  loading="lazy"
-                />
-                {shot.caption && (
-                  <figcaption className="px-4 py-3 text-xs text-[var(--muted)] border-t border-[var(--border)]">
-                    {shot.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
+        <ScrollReveal className="space-y-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg)]">
+              Captures d&apos;écran ({project.screenshots.length})
+            </h2>
+            <span className="text-xs font-mono text-[var(--muted)]">
+              Cliquez pour agrandir
+            </span>
           </div>
+          <ProjectGallery
+            title={project.title}
+            screenshots={project.screenshots}
+          />
         </ScrollReveal>
       )}
 

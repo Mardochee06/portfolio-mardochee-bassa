@@ -26,21 +26,13 @@ export function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.58,
+        duration: 0.55,
         delay: Math.min((index % 3) * 0.08, 0.22),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={cn(
-        "group relative border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--border-strong)]",
-        featuredLayout && "md:col-span-2"
-      )}
+      style={{ boxShadow: "var(--shadow-card)" }}
+      className="group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-all duration-300 hover:border-[var(--border-strong)] hover:-translate-y-1"
     >
-      {/* Architectural top accent sweep on hover */}
-      <span
-        className="absolute top-0 left-0 right-0 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20"
-        style={{ backgroundColor: project.accentColor || "var(--accent)" }}
-      />
-
       <SpotlightCard className="h-full">
         <div
           className={cn(
@@ -61,47 +53,50 @@ export function ProjectCard({
             )}
           >
             {project.coverImageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={project.coverImageUrl}
-                alt={`Aperçu de ${project.title}`}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.coverImageUrl}
+                  alt={`Aperçu de ${project.title}`}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/35 to-transparent"
+                />
+              </>
             ) : (
-              <div className="relative h-full w-full p-6 sm:p-8 flex flex-col justify-between arch-grid-subtle">
+              <div className="relative h-full w-full p-6 sm:p-8 flex flex-col justify-between">
                 <div
                   className="absolute inset-0 opacity-20 dark:opacity-25 pointer-events-none transition-opacity duration-500 group-hover:opacity-35"
                   style={{
-                    background: `radial-gradient(ellipse at 82% 18%, ${project.accentColor || "#0B6B58"}, transparent 65%)`,
+                    background: `radial-gradient(ellipse at 82% 18%, ${project.accentColor || "#059669"}, transparent 65%)`,
                   }}
                 />
-                <div className="relative z-10 flex items-center text-[11px] font-mono tracking-[0.16em] text-[var(--muted)] pr-28">
-                  <span>
-                    {num} / {project.category.toUpperCase()} · {project.year}
-                  </span>
+                <div className="relative z-10 text-[11px] font-mono tracking-[0.14em] text-[var(--muted)] pr-28">
+                  {num} / {project.category.toUpperCase()} · {project.year}
                 </div>
 
-                {/* Bespoke architectural typographic cover */}
                 <div className="relative z-10 space-y-2">
                   <div
-                    className="h-[2px] w-10 transition-all duration-500 group-hover:w-20"
+                    className="h-1 w-10 rounded-full transition-all duration-500 group-hover:w-16"
                     style={{
                       backgroundColor: project.accentColor || "var(--accent)",
                     }}
                   />
                   <div
                     className={cn(
-                      "font-semibold tracking-[-0.03em] text-[var(--fg)] leading-[1.04]",
+                      "font-semibold tracking-[-0.03em] text-[var(--fg)] leading-[1.05]",
                       featuredLayout
-                        ? "text-3xl sm:text-4xl lg:text-5xl"
+                        ? "text-3xl sm:text-4xl"
                         : "text-2xl sm:text-3xl"
                     )}
                   >
                     {project.title}
                   </div>
                   {project.clientOrContext && (
-                    <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--muted)] pt-1">
+                    <div className="text-[11px] font-mono text-[var(--muted)]">
                       {project.clientOrContext}
                     </div>
                   )}
@@ -109,12 +104,14 @@ export function ProjectCard({
               </div>
             )}
 
-            {/* Clean Typographic Status Tag (no colored dot) */}
-            <div className="absolute top-4 right-4 z-10">
+            {/* High-Contrast Status Pill */}
+            <div className="absolute top-3.5 right-3.5 z-10">
               <span
                 className={cn(
-                  "inline-flex items-center px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] border backdrop-blur-sm",
-                  status.badgeClass
+                  "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border backdrop-blur-md",
+                  project.coverImageUrl
+                    ? "bg-black/65 text-white border-white/20"
+                    : status.badgeClass
                 )}
               >
                 {status.label}
@@ -125,11 +122,22 @@ export function ProjectCard({
           {/* Content Column */}
           <div
             className={cn(
-              "flex-1 p-6 sm:p-7 flex flex-col justify-between gap-6",
-              featuredLayout && "lg:col-span-5 lg:p-9"
+              "flex-1 p-5 sm:p-6 flex flex-col justify-between gap-5",
+              featuredLayout && "lg:col-span-5 lg:p-8"
             )}
           >
-            <div className="space-y-3">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--muted)]">
+                <span>
+                  {project.category} · {project.year}
+                </span>
+                {project.screenshots && project.screenshots.length > 0 && (
+                  <span className="text-[var(--accent)]">
+                    {project.screenshots.length} captures
+                  </span>
+                )}
+              </div>
+
               <div className="flex items-start justify-between gap-3">
                 <Link
                   href={`/projets/${project.slug}`}
@@ -154,23 +162,25 @@ export function ProjectCard({
               </p>
 
               {featuredLayout && project.problem && (
-                <p className="text-xs sm:text-sm text-[var(--muted)]/90 leading-relaxed pt-2 border-t border-[var(--border)] line-clamp-3">
+                <p className="text-xs sm:text-sm text-[var(--muted)]/90 leading-relaxed pt-2 line-clamp-3">
                   {project.problem}
                 </p>
               )}
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               {/* Tech Stack */}
               <div className="flex flex-wrap gap-1.5">
-                {project.technologies.slice(0, featuredLayout ? 6 : 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 text-[11px] font-mono border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {project.technologies
+                  .slice(0, featuredLayout ? 6 : 4)
+                  .map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[var(--surface-muted)] text-[var(--fg)]/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 {project.technologies.length > (featuredLayout ? 6 : 4) && (
                   <span className="px-2 py-1 text-[11px] font-mono text-[var(--muted)]">
                     +{project.technologies.length - (featuredLayout ? 6 : 4)}
@@ -179,16 +189,16 @@ export function ProjectCard({
               </div>
 
               {/* Actions Footer */}
-              <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between gap-3 text-xs">
+              <div className="pt-3.5 border-t border-[var(--border)] flex items-center justify-between gap-3 text-xs">
                 <Link
                   href={`/projets/${project.slug}`}
-                  className="font-mono uppercase tracking-[0.12em] text-[var(--fg)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5"
+                  className="font-medium text-[var(--fg)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Étude de cas</span>
+                  <span>Voir le projet</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3.5">
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}

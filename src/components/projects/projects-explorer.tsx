@@ -45,7 +45,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
                 type="button"
                 onClick={() => setStatusFilter(f.value)}
                 className={cn(
-                  "px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer",
+                  "px-4 py-2 rounded-full text-xs font-medium border transition-colors cursor-pointer",
                   active
                     ? "bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]"
                     : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--fg)] hover:border-[var(--border-strong)]"

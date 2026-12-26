@@ -42,7 +42,7 @@ export function Footer({ profile }: { profile: SiteProfile }) {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-medium bg-white text-[#0c0d0f] hover:bg-white/90 transition-colors"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-medium bg-white text-[#0c0d0f] hover:bg-white/90 transition-colors"
             >
               <Mail className="w-4 h-4" />
               <span>Démarrer un échange</span>
@@ -51,7 +51,7 @@ export function Footer({ profile }: { profile: SiteProfile }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-medium border border-white/20 text-white hover:border-[#2ec492] hover:text-[#2ec492] transition-colors"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-medium border border-white/20 text-white hover:border-[#34d399] hover:text-[#34d399] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp direct</span>

@@ -61,7 +61,7 @@ export default async function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-medium bg-[var(--fg)] text-[var(--bg)] hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-medium bg-[var(--fg)] text-[var(--bg)] hover:opacity-90 transition-opacity"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Télécharger mon CV (PDF)</span>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
             )}
             <Link
               href="/parcours"
-              className="inline-flex items-center gap-2 px-5 py-3 text-xs font-medium border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-medium border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               <span>Expériences &amp; certifications</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -78,10 +78,13 @@ export default async function AboutPage() {
         </ScrollReveal>
 
         {/* Sculptural Portrait & Facts */}
-        <ScrollReveal delay={0.1} className="lg:col-span-5 space-y-6">
+        <ScrollReveal delay={0.1} className="lg:col-span-5 space-y-4">
           <div
-            className="relative border border-[var(--border)] bg-[var(--surface)] pt-8 px-6 overflow-hidden flex flex-col items-center justify-end"
-            style={{ backgroundImage: "var(--studio-monolith)" }}
+            className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] pt-8 px-6 overflow-hidden flex flex-col items-center justify-end"
+            style={{
+              backgroundImage: "var(--studio-monolith)",
+              boxShadow: "var(--shadow-card)",
+            }}
           >
             <div
               className="pointer-events-none absolute inset-0"
@@ -95,9 +98,12 @@ export default async function AboutPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 border border-[var(--border)] arch-hairline-grid">
-            <div className="bg-[var(--surface)] p-5 space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              style={{ boxShadow: "var(--shadow-card)" }}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2"
+            >
+              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--accent)]">
                 Formation
               </div>
               <div className="text-sm font-semibold text-[var(--fg)]">
@@ -108,7 +114,10 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="bg-[var(--surface)] p-5 space-y-2">
+            <div
+              style={{ boxShadow: "var(--shadow-card)" }}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2"
+            >
               <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--accent)]">
                 Langues &amp; Qualités
               </div>

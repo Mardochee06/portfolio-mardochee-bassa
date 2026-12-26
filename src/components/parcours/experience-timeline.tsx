@@ -38,10 +38,10 @@ export function ExperienceTimeline({
           transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          {/* Architectural horizontal tick node (no dot) */}
+          {/* Clean timeline node */}
           <span className="absolute -left-[22px] sm:-left-[34px] top-8 h-[2px] w-4 bg-[var(--accent)]" />
 
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-[var(--fg)]">
